@@ -35,6 +35,7 @@ export class ShareComponent implements OnInit {
   output: WritableSignal<string | null> = signal(null);
   isError: WritableSignal<boolean> = signal(false);
 
+
   constructor(
     private formBuilder: FormBuilder,
     private linkservice: LinkService
@@ -44,6 +45,7 @@ export class ShareComponent implements OnInit {
     this.shareForm = this.formBuilder.group({
       type: ['text', [Validators.required]],
       content: ['', [Validators.required, Validators.minLength(3)]],
+
       vanity: [''],
       expires: ['', [Validators.pattern('[0-9]*')]],
     });
@@ -53,6 +55,7 @@ export class ShareComponent implements OnInit {
     if (this.shareForm.valid) {
       const resourceType: string = this.shareForm.get('type')?.value;
       const resourceContent: string = this.shareForm.get('content')?.value;
+
 
       const expiration = this.shareForm.get('expires')?.value;
 
@@ -68,6 +71,7 @@ export class ShareComponent implements OnInit {
         error: (err: any) => this.isError.set(true),
       };
       this.linkservice.createLink(resourceType, resourceContent, vanityurl, expiration).subscribe(myobserver);
+
 
       // Store the values for display in the submittedValues Signal
       this.submittedValues.set({

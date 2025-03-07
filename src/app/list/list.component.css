@@ -2,7 +2,9 @@ html {
   font-family: sans-serif;
 }
 
-::ng-deep table {
+
+table {
+
   border-collapse: collapse;
   border: 2px solid rgb(0, 0, 0);
   letter-spacing: 1px;
@@ -10,8 +12,9 @@ html {
   width: 100%;
 }
 
-::ng-deep td,
-::ng-deep th {
+td,
+th {
+
   border: 1px solid rgb(0, 0, 0);
   padding: 10px 20px;
 }
@@ -20,7 +23,9 @@ th {
   background-color: rgb(235, 235, 235);
 }
 
-::ng-deep td {
+
+td {
+
   text-align: center;
 }
 

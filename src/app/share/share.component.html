@@ -39,6 +39,7 @@
       }
     </div>
 
+
     <div class="form-group">
 
       <label for="vanity">Pick a custom URL</label>
@@ -74,6 +75,7 @@
   </form>
 
   @if (isSubmitted() && !isError()) {
+
   <div class="results-section">
     <div class="success-message">
       <h3>Created Successfully!</h3>
@@ -88,6 +90,7 @@
     </div>
   </div>
 
+
   } @if (isError()){
   <div class="results-section">
     <div class="error-alert">
@@ -95,5 +98,6 @@
       <p>This custom URL is already taken. Try a different one!</p>
     </div>
   </div>
+
   }
 </div>

@@ -1,1 +1,25 @@
-<div id="table-container" [innerHTML]="datatable()"></div>
+
+<div id="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>Identifier</th>
+        <th>Type</th>
+        <th>Content</th>
+        <th>Views</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (resource of tabledata(); track resource.vanity ){
+      <tr>
+        <td>{{ resource.vanity }}</td>
+        <td>{{ resource.resource_type.type }}</td>
+        <td>{{ resource.resource_type.content }}</td>
+        <td>{{ resource.views }}</td>
+      </tr>
+
+      }
+    </tbody>
+  </table>
+</div>
+

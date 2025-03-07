@@ -32,6 +32,8 @@ export class ShareComponent implements OnInit {
   submittedValues: WritableSignal<ResourceSubmission | null> = signal(null);
   isSubmitted: WritableSignal<boolean> = signal(false);
   output: WritableSignal<string | null> = signal(null);
+  isError: WritableSignal<boolean> = signal(false);
+
 
   constructor(
     private formBuilder: FormBuilder,
@@ -42,6 +44,8 @@ export class ShareComponent implements OnInit {
     this.shareForm = this.formBuilder.group({
       type: ['text', [Validators.required]],
       content: ['', [Validators.required, Validators.minLength(3)]],
+      vanity: [''],
+
     });
   }
 
@@ -50,13 +54,20 @@ export class ShareComponent implements OnInit {
       const resourceType: string = this.shareForm.get('type')?.value;
       const resourceContent: string = this.shareForm.get('content')?.value;
 
+      let vanityurl: string = '';
+      vanityurl = this.shareForm.get('vanity')?.value;
+
       // TODO: Replace this with actual submission logic!
       const myobserver = {
-        next: (shorturl: string) => this.output.set(shorturl),
-        error: (err: any) => console.error('Error:', err),
+        next: (shorturl: string) => {
+          this.output.set(shorturl);
+          this.isError.set(false);
+        },
+        error: (err: any) => this.isError.set(true),
       };
       this.linkservice
-        .createLink(resourceType, resourceContent)
+        .createLink(resourceType, resourceContent, vanityurl)
+
         .subscribe(myobserver);
 
       // Store the values for display in the submittedValues Signal

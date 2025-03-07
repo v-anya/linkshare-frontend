@@ -26,6 +26,16 @@
             : 'Paste your text snippet here...'
         }}"
       ></textarea>
+
+      <label for="vanity">Pick a custom URL</label>
+      <textarea
+        id="vanity"
+        formControlName="vanity"
+        class="form-control2"
+        rows="1"
+        placeholder="(optional)"
+      ></textarea>
+
       @if (shareForm.get('content')?.invalid &&
       shareForm.get('content')?.touched) {
       <div class="error-message">
@@ -41,7 +51,8 @@
     <button type="submit" class="btn">Create Shareable Link</button>
   </form>
 
-  @if (isSubmitted()) {
+
+  @if (isSubmitted() && !isError()) {
   <div class="results-section">
     <div class="success-message">
       <h3>Created Successfully!</h3>
@@ -53,6 +64,14 @@
           <a target="_blank" href="{{ output() }}"> {{ output() }}</a>
         </p>
       </div>
+    </div>
+  </div>
+
+  } @if (isError()){
+  <div class="results-section">
+    <div class="error-alert">
+      <h3>Oh no!</h3>
+      <p>This custom URL is already taken. Try a different one!</p>
     </div>
   </div>
   }

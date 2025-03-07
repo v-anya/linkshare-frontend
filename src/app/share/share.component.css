@@ -41,6 +41,11 @@ textarea.form-control {
   resize: vertical;
 }
 
+.form-control2 {
+  min-height: 20px;
+  resize: vertical;
+}
+
 .btn {
   display: block;
   width: 100%;
@@ -94,6 +99,13 @@ textarea.form-control {
   color: #23527c;
   text-decoration: none;
 }
+
+.error-alert h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  color: #c52020;
+}
+
 
 .error-alert {
   background-color: #f2dede;

@@ -6,6 +6,10 @@ import {
   Validators,
 } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { appConfig } from '../app.config';
+import { LinkService } from '../link-service.service';
+import { HttpBackend, HttpErrorResponse } from '@angular/common/http';
+import { Observable } from 'rxjs';
 
 /**
  * Interface representing a resource submission from the form.
@@ -27,8 +31,12 @@ export class ShareComponent implements OnInit {
 
   submittedValues: WritableSignal<ResourceSubmission | null> = signal(null);
   isSubmitted: WritableSignal<boolean> = signal(false);
+  output: WritableSignal<string | null> = signal(null);
 
-  constructor(private formBuilder: FormBuilder) {}
+  constructor(
+    private formBuilder: FormBuilder,
+    private linkservice: LinkService
+  ) {}
 
   ngOnInit() {
     this.shareForm = this.formBuilder.group({
@@ -43,6 +51,13 @@ export class ShareComponent implements OnInit {
       const resourceContent: string = this.shareForm.get('content')?.value;
 
       // TODO: Replace this with actual submission logic!
+      const myobserver = {
+        next: (shorturl: string) => this.output.set(shorturl),
+        error: (err: any) => console.error('Error:', err),
+      };
+      this.linkservice
+        .createLink(resourceType, resourceContent)
+        .subscribe(myobserver);
 
       // Store the values for display in the submittedValues Signal
       this.submittedValues.set({

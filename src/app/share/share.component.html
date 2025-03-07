@@ -44,12 +44,13 @@
   @if (isSubmitted()) {
   <div class="results-section">
     <div class="success-message">
-      <h3>Form Submitted Successfully!</h3>
+      <h3>Created Successfully!</h3>
       <div class="url-display">
         <p><strong>Resource Type:</strong> {{ submittedValues()?.type }}</p>
         <p><strong>Content:</strong> {{ submittedValues()?.content }}</p>
-        <p class="todo-message">
-          TODO: Connect to API to generate shareable URL
+        <p>
+          <strong>Short URL: </strong>
+          <a target="_blank" href="{{ output() }}"> {{ output() }}</a>
         </p>
       </div>
     </div>

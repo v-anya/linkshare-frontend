@@ -36,7 +36,6 @@ export class LinkService {
       'https://ex01-comp590-140-25sp-anyav.apps.unc.edu/',
       expires ? expiringresource : newresource,
 
-
       { responseType: 'text' as 'json' }
     );
   }

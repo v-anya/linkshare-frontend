@@ -35,7 +35,6 @@ export class ShareComponent implements OnInit {
   output: WritableSignal<string | null> = signal(null);
   isError: WritableSignal<boolean> = signal(false);
 
-
   constructor(
     private formBuilder: FormBuilder,
     private linkservice: LinkService
@@ -47,7 +46,8 @@ export class ShareComponent implements OnInit {
       content: ['', [Validators.required, Validators.minLength(3)]],
 
       vanity: [''],
-      expires: ['', [Validators.pattern('[0-9]*')]],
+      expires: ['', [Validators.pattern('[0-9]*[.]?[0-9]+')]],
+
     });
   }
 

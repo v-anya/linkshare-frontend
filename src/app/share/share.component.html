@@ -27,15 +27,6 @@
         }}"
       ></textarea>
 
-      <label for="vanity">Pick a custom URL</label>
-      <textarea
-        id="vanity"
-        formControlName="vanity"
-        class="form-control2"
-        rows="1"
-        placeholder="(optional)"
-      ></textarea>
-
       @if (shareForm.get('content')?.invalid &&
       shareForm.get('content')?.touched) {
       <div class="error-message">
@@ -48,9 +39,39 @@
       }
     </div>
 
+    <div class="form-group">
+
+      <label for="vanity">Pick a custom URL</label>
+      <textarea
+        id="vanity"
+        formControlName="vanity"
+        class="form-control2"
+        rows="1"
+        placeholder="(optional)"
+      ></textarea>
+
+    </div>
+
+    <div class="form-group">
+      <label for="expiration">Hours until link expires</label>
+      <textarea
+        id="expires"
+        formControlName="expires"
+        class="form-control2"
+        rows="1"
+        placeholder="(optional)"
+      ></textarea>
+      @if (shareForm.get('expires')?.invalid &&
+      shareForm.get('expires')?.touched) {
+      <div class="error-message">
+        <span>Hours until expiration must be a number.</span>
+
+      </div>
+      }
+    </div>
+
     <button type="submit" class="btn">Create Shareable Link</button>
   </form>
-
 
   @if (isSubmitted() && !isError()) {
   <div class="results-section">

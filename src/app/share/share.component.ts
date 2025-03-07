@@ -5,6 +5,7 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
+
 import { CommonModule } from '@angular/common';
 import { appConfig } from '../app.config';
 import { LinkService } from '../link-service.service';
@@ -34,7 +35,6 @@ export class ShareComponent implements OnInit {
   output: WritableSignal<string | null> = signal(null);
   isError: WritableSignal<boolean> = signal(false);
 
-
   constructor(
     private formBuilder: FormBuilder,
     private linkservice: LinkService
@@ -45,7 +45,7 @@ export class ShareComponent implements OnInit {
       type: ['text', [Validators.required]],
       content: ['', [Validators.required, Validators.minLength(3)]],
       vanity: [''],
-
+      expires: ['', [Validators.pattern('[0-9]*')]],
     });
   }
 
@@ -53,6 +53,8 @@ export class ShareComponent implements OnInit {
     if (this.shareForm.valid) {
       const resourceType: string = this.shareForm.get('type')?.value;
       const resourceContent: string = this.shareForm.get('content')?.value;
+
+      const expiration = this.shareForm.get('expires')?.value;
 
       let vanityurl: string = '';
       vanityurl = this.shareForm.get('vanity')?.value;
@@ -65,10 +67,7 @@ export class ShareComponent implements OnInit {
         },
         error: (err: any) => this.isError.set(true),
       };
-      this.linkservice
-        .createLink(resourceType, resourceContent, vanityurl)
-
-        .subscribe(myobserver);
+      this.linkservice.createLink(resourceType, resourceContent, vanityurl, expiration).subscribe(myobserver);
 
       // Store the values for display in the submittedValues Signal
       this.submittedValues.set({

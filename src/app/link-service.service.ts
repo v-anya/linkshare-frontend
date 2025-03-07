@@ -12,15 +12,29 @@ export class LinkService {
   createLink(
     type: string,
     content: string,
-    vanityurl: string
+
+    vanityurl: string,
+    expires: number | null
+
   ): Observable<string> {
     const newresource = {
       resource_type: { type: type, content: content },
       vanity: vanityurl,
     };
+
+    let expiringresource;
+    if (expires) {
+      expiringresource = {
+        resource_type: { type: type, content: content },
+        vanity: vanityurl,
+        expires_in: expires,
+      };
+    }
+
     return this.http.post<string>(
       'https://ex01-comp590-140-25sp-anyav.apps.unc.edu/',
-      newresource,
+      expires ? expiringresource : newresource,
+
       { responseType: 'text' as 'json' }
     );
   }

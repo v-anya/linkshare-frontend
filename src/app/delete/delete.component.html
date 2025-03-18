@@ -1,0 +1,31 @@
+<form [formGroup]="deleteForm" (ngSubmit)="onSubmit()">
+  <div class="form-group">
+    <label for="id">Resource Identifier</label>
+    <textarea
+      id="id"
+      formControlName="id"
+      class="form-control2"
+      rows="1"
+      placeholder="Identifier of resource to be deleted"
+    ></textarea>
+    @if (deleteForm.get('id')?.invalid && deleteForm.get('id')?.touched) {
+    <div class="error-message">
+      <span>The Resource Identifier is required.</span>
+    </div>
+    }
+  </div>
+  <button type="submit" class="btn">Delete Resource</button>
+</form>
+@if (isSubmitted() && !isError()) {
+<div class="success-message">
+  <h3>Resource Deleted Successfully!</h3>
+</div>
+} @if (isError()){
+<div class="results-section">
+  <div class="error-alert">
+    <h3>Oh no!</h3>
+    <p>We couldn't find a resource with the given identifier.</p>
+  </div>
+</div>
+
+}

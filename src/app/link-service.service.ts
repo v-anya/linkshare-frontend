@@ -9,14 +9,12 @@ import { Observable, of } from 'rxjs';
 export class LinkService {
   constructor(private http: HttpClient) {}
 
-
   createLink(
     type: string,
     content: string,
 
     vanityurl: string,
     expires: number | null
-
   ): Observable<string> {
     const newresource = {
       resource_type: { type: type, content: content },
@@ -44,5 +42,11 @@ export class LinkService {
     return this.http.get<JSON>(
       'https://ex01-comp590-140-25sp-anyav.apps.unc.edu/'
     );
+  }
+
+  deleteResource(identifier: string) {
+    let endpoint: string =
+      'https://ex01-comp590-140-25sp-anyav.apps.unc.edu/' + identifier;
+    return this.http.delete(endpoint);
   }
 }

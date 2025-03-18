@@ -2,9 +2,7 @@ html {
   font-family: sans-serif;
 }
 
-
 table {
-
   border-collapse: collapse;
   border: 2px solid rgb(0, 0, 0);
   letter-spacing: 1px;
@@ -14,7 +12,6 @@ table {
 
 td,
 th {
-
   border: 1px solid rgb(0, 0, 0);
   padding: 10px 20px;
 }
@@ -23,12 +20,26 @@ th {
   background-color: rgb(235, 235, 235);
 }
 
-
 td {
-
   text-align: center;
 }
 
 caption {
   padding: 10px;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.error-message {
+  color: #d9534f;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+.ng-invalid.ng-touched {
+  border-color: #d9534f;
 }
